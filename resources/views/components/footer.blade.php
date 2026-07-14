@@ -349,10 +349,10 @@
                             Direction
                         </p>
 
-                        <a href="mailto:library.dir@zurcher.edu.mg"
+                        <a href="mailto:library@zurcher.edu.mg"
                         class="flex items-center gap-2 text-gray-200 hover:text-blue-400 transition font-medium mt-1">
                             <i class="fa-regular fa-envelope text-xs"></i>
-                            <span>library.dir@zurcher.edu.mg</span>
+                            <span>library@zurcher.edu.mg</span>
                         </a>
 
                         <a href="tel:+261340201906"
@@ -378,10 +378,10 @@
                             Standard
                         </p>
 
-                        <a href="mailto:library@zurcher.edu.mg"
+                        <a href="mailto:librarystandard@zurcher.edu.mg"
                         class="flex items-center gap-2 text-gray-200 hover:text-green-400 transition font-medium mt-1">
                             <i class="fa-regular fa-envelope text-xs"></i>
-                            <span>library@zurcher.edu.mg</span>
+                            <span>librarystandard@zurcher.edu.mg</span>
                         </a>
                     </div>
 

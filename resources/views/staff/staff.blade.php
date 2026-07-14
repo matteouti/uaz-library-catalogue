@@ -519,9 +519,9 @@
                                     <p class="text-white font-semibold text-sm">
                                         RAKOTOARISOA Tahina Hosea
                                     </p>
-                                    <a href="mailto:library.dir@zurcher.edu.mg"
+                                    <a href="mailto:library@zurcher.edu.mg"
                                     class="block text-gray-400 hover:text-blue-300 text-xs break-all transition">
-                                        library.dir@zurcher.edu.mg
+                                        library@zurcher.edu.mg
                                     </a>
 
                                     <a href="mailto:library.dir@zurcher.edu.mg"
@@ -557,7 +557,7 @@
 
                                     <a href="mailto:library@zurcher.edu.mg"
                                     class="block text-gray-400 hover:text-blue-300 text-xs break-all transition">
-                                        library@zurcher.edu.mg
+                                        librarystandard@zurcher.edu.mg
                                     </a>
 
                                     <a href="mailto:hantamalala.ran@zurcher.edu.mg"
@@ -592,7 +592,7 @@
 
                                      <a href="mailto:library@zurcher.edu.mg"
                                     class="block text-gray-400 hover:text-blue-300 text-xs break-all transition">
-                                        library@zurcher.edu.mg
+                                        librarystandard@zurcher.edu.mg
                                     </a>
 
                                     <a href="mailto:vakana.nom@zurcher.edu.mg"
@@ -627,7 +627,7 @@
 
                                      <a href="mailto:library@zurcher.edu.mg"
                                     class="block text-gray-400 hover:text-blue-300 text-xs break-all transition">
-                                        library@zurcher.edu.mg
+                                        librarystandard@zurcher.edu.mg
                                     </a>
                                     <a href="mailto:sahinana.fal@zurcher.edu.mg"
                                     class="block text-gray-400 hover:text-amber-300 text-xs break-all transition">
@@ -661,7 +661,7 @@
 
                                      <a href="mailto:library@zurcher.edu.mg"
                                     class="block text-gray-400 hover:text-blue-300 text-xs break-all transition">
-                                        library@zurcher.edu.mg
+                                        librarystandard@zurcher.edu.mg
                                     </a>
                                     <a href="mailto:matteouti.ran@zurcher.edu.mg"
                                     class="block text-gray-400 hover:text-emerald-300 text-xs break-all transition">
