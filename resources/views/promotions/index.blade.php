@@ -40,7 +40,7 @@
 
             <div class="w-full p-5 md:p-8">
 
-                <div class="max-w-3xl space-y-2.5">
+                <div class="max-w-6xl space-y-2.5">
 
                     <!-- BADGE -->
                     <div
@@ -100,79 +100,86 @@
 
                     </p>
 
-                    <!-- STATS + CTA -->
-                    <div
-                        class="animate-fade-up animation-delay-1000
+<!-- STATS + text_theses -->
+<div
+    class="animate-fade-up animation-delay-1000
+           flex flex-wrap lg:flex-nowrap items-center gap-4 pt-3">
 
-                            flex flex-wrap items-center gap-3 pt-2">
+    <!-- STAT -->
+    <div
+        class="group flex items-center gap-3
+               px-4 py-3 rounded-2xl
+               bg-white/10 backdrop-blur-xl
+               border border-white/15
+               shadow-xl
+               hover:bg-white/15 hover:scale-[1.02]
+               transition duration-300">
 
-                        <!-- STAT -->
-                        <div
-                            class="group flex items-center gap-3
+        <div
+            class="text-3xl md:text-4xl
+                   font-black
+                   leading-none
+                   text-white">
 
-                                px-4 py-2.5 rounded-2xl
+            3K+
 
-                                bg-white/10
-                                backdrop-blur-xl
+        </div>
 
-                                border border-white/15
+        <div
+            class="text-[10px] md:text-[11px]
+                   uppercase
+                   tracking-[0.18em]
+                   text-gray-300
+                   leading-tight">
 
-                                shadow-[0_10px_30px_rgba(0,0,0,0.2)]
+            {{ __('text.students') }}<br>
+            {{ __('text.graduates') }}
 
-                                hover:bg-white/15
-                                hover:scale-[1.02]
+        </div>
 
-                                transition duration-300">
+    </div>
 
-                            <div
-                                class="text-2xl md:text-3xl
-                                    font-black
-                                    leading-none
-                                    text-white">
+    <!-- text_theses -->
+    <!-- text_theses -->
+    <div
+        class="group
+            flex-1
+            max-w-4xl
 
-                                3K+
+            flex items-center gap-3
 
-                            </div>
+            px-5 py-2
 
-                            <div
-                                class="text-[10px] md:text-[11px]
-                                    uppercase
-                                    tracking-[0.18em]
-                                    text-gray-300
-                                    leading-tight">
+            rounded-2xl
 
-                                {{ __('text.students') }}<br> {{ __('text.graduates') }}
+            bg-gradient-to-r from-blue-500/20 to-indigo-500/20
+            backdrop-blur-xl
+            border border-blue-300/30
 
-                            </div>
+            shadow-lg
 
-                        </div>
+            hover:from-blue-500/30
+            hover:to-indigo-500/30
 
-                        <!-- CTA -->
-                        <p
-                            class="inline-flex items-center
+            transition-all duration-300">
 
-                                px-4 py-2
+        <span class="text-lg shrink-0">
+            📚
+        </span>
 
-                                rounded-full
+        <span
+            class="text-sm md:text-base
+                font-semibold
+                text-white
+                leading-snug">
 
-                                border border-white/20
+            {{ __('text.text_theses') }}
 
-                                bg-white/5
-                                backdrop-blur-md
+        </span>
 
-                                text-[11px] md:text-sm
-                                text-white
+    </div>
 
-                                hover:bg-white/10
-                                hover:scale-105
-
-                                transition duration-300">
-
-                            {{ __('text.prepare_leaders') }}
-
-                        </p>
-
-                    </div>
+</div>
 
                 </div>
 

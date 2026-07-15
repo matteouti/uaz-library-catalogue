@@ -119,7 +119,7 @@ return [
     // ABOUT / HERO / STAFF
     'excellence_years' => '30 années d’excellence et d’impact',
     'mission_desc' => 'Former les leaders de demain, encourager l’innovation et construire une génération capable d’influencer le monde avec vision, savoir et détermination.',
-    'prepare_leaders' => 'Préparer aujourd\'hui les leaders de demain',
+    'text_theses' => 'Notre bibliothèque met à disposition les mémoires des étudiants diplômés, accessibles en consultation sur place en version imprimée',
     'our_team' => 'Notre équipe',
     'staff_desc' => 'Découvrez les membres du personnel de la bibliothèque universitaire, leurs domaines de compétence et leurs responsabilités dans la gestion des ressources documentaires et des services aux étudiants.',
 

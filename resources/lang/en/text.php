@@ -119,7 +119,7 @@ return [
     // ABOUT / HERO / STAFF
     'excellence_years' => '30 years of excellence and impact',
     'mission_desc' => 'Training the leaders of tomorrow, encouraging innovation, and building a generation capable of influencing the world with vision, knowledge, and determination.',
-    'prepare_leaders' => 'Preparing today the leaders of tomorrow',
+    'text_theses' => 'The library makes available the theses of graduated students, which can be consulted on-site in printed format',
     'our_team' => 'Our team',
     'staff_desc' => 'Discover the members of the university library staff, their areas of expertise, and their responsibilities in managing documentary resources and student services.',
 
