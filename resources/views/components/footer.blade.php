@@ -78,7 +78,7 @@
                         </a>
                     </li>
                     <li>
-                        <a href="/books/by-section"
+                        <a href="/books/by-sections"
                         class="group flex items-center gap-2 text-gray-400
                                 hover:text-white transition-all duration-300">
 
