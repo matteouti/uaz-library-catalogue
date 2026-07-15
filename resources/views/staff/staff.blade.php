@@ -4,7 +4,7 @@
 
 @section('content')
 
-<div class="bg-gradient-to-b from-gray-50 to-white min-h-screen pt-25 pb-24">
+<div class="bg-gradient-to-b from-gray-50 to-white min-h-screen pt-19 pb-24">
 
     <!-- HEADER -->
     <div class="max-w-7xl mx-auto px-6 text-center mb-20 reveal-title">
@@ -145,7 +145,7 @@
             <div class="pt-24 px-6 pb-7">
 
                 <span class="inline-block bg-sky-100 text-sky-700 text-xs font-semibold px-3 py-1 rounded-full">
-                  Service Gestion des collections et Traitement documentaire (P hysique)
+                  Service Gestion des collections et Traitement documentaire (Physique)
                 </span>
 
                 <h2 class="text-2xl font-black text-gray-800 mt-4 leading-snug">
