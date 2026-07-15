@@ -141,7 +141,7 @@
         </p>
 
         <p class="text-lg font-semibold text-yellow-300">
-            library.dir@zurcher.edu.mg
+            library@zurcher.edu.mg
         </p>
 
     </div>

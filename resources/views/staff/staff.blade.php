@@ -88,8 +88,13 @@
                 </span>
 
                 <h2 class="text-2xl font-black text-gray-800 mt-4 leading-snug">
-                    RAKOTOARISOA Tahina Hosea
+                    RAKOTOARISOA
+
                 </h2>
+                <span class="block mt-1 text-lg md:text-xl font-medium text-gray-500 tracking-wide">
+                     Tahina Hosea
+                </span>
+
 
                 <p class="text-blue-600 font-semibold mt-2">
                     Directeur de la bibliothèque
@@ -149,8 +154,11 @@
                 </span>
 
                 <h2 class="text-2xl font-black text-gray-800 mt-4 leading-snug">
-                    RANDRIAMANALINA Hantamalala
+                    RANDRIAMANALINA
                 </h2>
+                <span class="block mt-1 text-lg md:text-xl font-medium text-gray-500 tracking-wide">
+                     Hantamalala
+                </span>
 
                 <p class="text-blue-600 font-semibold mt-2">
                     Bibliothécaire
@@ -210,8 +218,11 @@
                 </span>
 
                 <h2 class="text-2xl font-black text-gray-800 mt-4 leading-snug">
-                    NOMENJANAHARY Vakana Rosa
+                    NOMENJANAHARY
                 </h2>
+                <span class="block mt-1 text-lg md:text-xl font-medium text-gray-500 tracking-wide">
+                     Vakana Rosa
+                </span>
 
                 <p class="text-blue-600 font-semibold mt-2">
                     Bibliothécaire
@@ -271,8 +282,11 @@
                 </span>
 
                 <h2 class="text-2xl font-black text-gray-800 mt-4 leading-snug">
-                    FALY Sahinana Veregnantsoa Mamonjiazy
+                     Veregnantsoa Mamonjiazy
                 </h2>
+                <span class="block mt-1 text-lg md:text-xl font-medium text-gray-500 tracking-wide">
+                     FALY Sahinana
+                </span>
 
                 <p class="text-blue-600 font-semibold mt-2">
                     Bibliothécaire
@@ -333,8 +347,11 @@
                 </span>
 
                 <h2 class="text-2xl font-black text-gray-800 mt-4 leading-snug">
-                    RANDRIAMANJATO Lala Mattéouti Bruno Jédiaël
+                    RANDRIAMANJATO
                 </h2>
+                <span class="block mt-1 text-lg md:text-xl font-medium text-gray-500 tracking-wide">
+                     Mattéouti
+                </span>
 
                 <p class="text-blue-600 font-semibold mt-2">
                     {{ __('text.it_support') }}
@@ -389,8 +406,11 @@
 
                 <h2 class="text-2xl font-black text-gray-800 mt-4">
                     RAFANOMEZANTSOA
-                    Jimie Emilienne
+
                 </h2>
+                <span class="block mt-1 text-lg md:text-xl font-medium text-gray-500 tracking-wide">
+                    Jimie Emilienne
+                </span>
 
                 <p class="text-gray-500 font-semibold mt-2">
                     Assistant bibliothécaire
@@ -438,8 +458,11 @@
 
                 <h2 class="text-2xl font-black text-gray-800 mt-4">
                    RAKONTONDRAMPARANY
-                    Mendrika Finoana
+
                 </h2>
+                <span class="block mt-1 text-lg md:text-xl font-medium text-gray-500 tracking-wide">
+                     Mendrika Finoana
+                </span>
 
                 <p class="text-gray-500 font-semibold mt-2">
                     Assistant bibliothécaire
@@ -486,12 +509,10 @@
                 <div>
 
                     <span class="inline-block text-sm uppercase tracking-[0.35em] text-blue-300 font-semibold bg-white/10 px-4 py-2 rounded-full">
-                        Contact
+                        {{ __('text.contact_us') }}
                     </span>
 
-                    <h2 class="text-3xl md:text-4xl font-black text-white mt-4 leading-tight">
-                        {{ __('text.contact_us') }}
-                    </h2>
+
 
                     <p class="text-gray-400 mt-3 leading-relaxed max-w-xl">
                         {{ __('text.contact_desc') }}
