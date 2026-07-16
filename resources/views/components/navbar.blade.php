@@ -291,7 +291,7 @@ hover:text-blue-600 transition duration-300 group"
 
             </button>
 
-            <div class="flex items-center ml-6">
+            <div class="hidden md:flex items-center ml-6">
 
                 <div class="flex bg-gray-100 rounded-full p-1">
 
@@ -327,25 +327,109 @@ hover:text-blue-600 transition duration-300 group"
 
 </nav>
 <!-- MOBILE MENU -->
+
 <div id="mobileMenu"
-     class="fixed inset-0 bg-white z-40 flex flex-col justify-center items-center
-            opacity-0 pointer-events-none transition-all duration-500">
+     class="fixed inset-0 bg-white z-40
+            overflow-y-auto
+            opacity-0 pointer-events-none
+            transition-all duration-500">
 
-    <div class="text-center space-y-8 text-2xl font-semibold">
+    <div class="pt-24 pb-10 px-8">
 
-        <a href="/" class="block hover:text-blue-600 transition">{{ __('text.home') }}</a>
+        <nav class="space-y-2">
 
-        <a href="/books" class="block hover:text-blue-600 transition"> {{ __('text.search_books') }}</a>
+            <!-- Accueil -->
+            <a href="/" class="block py-4 text-xl font-semibold border-b">
+                {{ __('text.home') }}
+            </a>
 
-        <a href="/books/by-sections" class="block hover:text-blue-600 transition">  {{ __('text.books_by_section') }}</a>
+            <!-- Catalogue -->
+            <div>
 
-        <a href="/promotions" class="block hover:text-blue-600 transition">  {{ __('text.graduating_classes') }}</a>
+                <button
+                    class="mobile-dropdown w-full flex justify-between items-center py-4 text-xl font-semibold border-b">
 
-        <a href="/staff" class="block hover:text-blue-600 transition">{{ __('text.staff') }}</a>
+                    <span>{{ __('text.catalogue') }}</span>
 
-        <a href="/faq" class="block hover:text-blue-600 transition">FAQ</a>
+                    <svg class="arrow w-5 h-5 transition-transform duration-300"
+                         fill="none"
+                         stroke="currentColor"
+                         viewBox="0 0 24 24">
 
-        <a href="/dashboard" class="block hover:text-blue-600 transition">Dashboard</a>
+                        <path stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M19 9l-7 7-7-7"/>
+
+                    </svg>
+
+                </button>
+
+                <div class="mobile-submenu max-h-0 overflow-hidden transition-all duration-300">
+
+                    <a href="/books" class="block text-gray-600">
+                        {{ __('text.search_books') }}
+                    </a>
+
+                    <a href="/books/by-sections" class="block text-gray-600">
+                        {{ __('text.books_by_section') }}
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Explorer -->
+            <a href="/virtual-tour" class="block py-4 text-xl font-semibold border-b">
+                Explorer
+            </a>
+
+            <!-- Promotions -->
+            <a href="/promotions" class="block py-4 text-xl font-semibold border-b">
+                {{ __('text.graduating_classes') }}
+            </a>
+
+            <!-- A propos -->
+            <div>
+
+                <button
+                    class="mobile-dropdown w-full flex justify-between items-center py-4 text-xl font-semibold border-b">
+
+                    <span>{{ __('text.about_us') }}</span>
+
+                    <svg class="arrow w-5 h-5 transition-transform duration-300"
+                         fill="none"
+                         stroke="currentColor"
+                         viewBox="0 0 24 24">
+
+                        <path stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M19 9l-7 7-7-7"/>
+
+                    </svg>
+
+                </button>
+
+                <div class="mobile-submenu max-h-0 overflow-hidden transition-all duration-300">
+
+                    <a href="/staff" class="block text-gray-600">
+                        {{ __('text.staff') }}
+                    </a>
+
+                    <a href="/hour" class="block text-gray-600">
+                        {{ __('text.hour') }}
+                    </a>
+
+                    <a href="/faq" class="block text-gray-600">
+                        FAQ
+                    </a>
+
+                </div>
+
+            </div>
+
+        </nav>
 
     </div>
 
@@ -411,16 +495,38 @@ window.addEventListener('scroll', () => {
     }
 
 });
-const btn = document.getElementById('menuBtn');
-const menu = document.getElementById('mobileMenu');
+document.addEventListener('DOMContentLoaded', () => {
 
-btn.addEventListener('click', () => {
+    const btn = document.getElementById('menuBtn');
+    const menu = document.getElementById('mobileMenu');
 
-    // animation bouton
-    btn.classList.toggle('menu-open');
+    btn.addEventListener('click', () => {
+        btn.classList.toggle('menu-open');
+        menu.classList.toggle('menu-active');
+    });
 
-    // afficher menu
-    menu.classList.toggle('menu-active');
+    document.querySelectorAll('.mobile-dropdown').forEach(button => {
+
+        button.addEventListener('click', () => {
+
+            const submenu = button.nextElementSibling;
+            const arrow = button.querySelector('.arrow');
+
+            if (submenu.style.maxHeight) {
+
+                submenu.style.maxHeight = null;
+
+            } else {
+
+                submenu.style.maxHeight = submenu.scrollHeight + "px";
+
+            }
+
+            arrow.classList.toggle('rotate-180');
+
+        });
+
+    });
+
 });
-
 </script>
