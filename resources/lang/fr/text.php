@@ -74,7 +74,7 @@ return [
     'modern_reading_space' =>  'Espace de lecture moderne',
     'books' =>  'Livres',
     'book' =>  'Livre',
-    'sections' =>  'Sections',
+    'sections' =>  'Sections.',
     'final_project' => 'Projet final',
 
     'see_content'=>'Table des matières',
@@ -120,6 +120,7 @@ return [
     'excellence_years' => '30 années d’excellence et d’impact',
     'mission_desc' => 'Former les leaders de demain, encourager l’innovation et construire une génération capable d’influencer le monde avec vision, savoir et détermination.',
     'text_theses' => 'Notre bibliothèque met à disposition les mémoires des étudiants diplômés, accessibles en consultation sur place en version imprimée',
+    'text_title' => 'Liste et titre de mémoire',
     'our_team' => 'Notre équipe',
     'staff_desc' => 'Découvrez les membres du personnel de la bibliothèque universitaire, leurs domaines de compétence et leurs responsabilités dans la gestion des ressources documentaires et des services aux étudiants.',
 

@@ -19,11 +19,11 @@
                 <div class="leading-tight">
 
                     <h1 class="text-base font-bold tracking-tight text-gray-800 group-hover:text-blue-600 transition">
-                        {{ __('text.library') }} - {{ __('text.sigle_auz') }}
+                        {{ __('text.home_title') }}
                     </h1>
 
                     <p class="text-xs text-gray-500 tracking-wide">
-                        Paul Pichot
+                        Paul Pichot.
                     </p>
 
                 </div>

@@ -1,7 +1,7 @@
 <?php
 return [
     'library' => 'Library',
-    'auz' => 'Adventist University Zurcher',
+    'auz' => 'Zurcher Adventist University ',
     'sigle_auz' => 'AUZ',
     'library_contact' => 'Library Contact',
     'graduates' => 'Graduate',
@@ -42,7 +42,7 @@ return [
     'guide_user' => 'User Guide',
     'site_map'   => 'Library Floor Plan',
 
-    'home_title' => 'Library - AUZ',
+    'home_title' => 'AUZ - Library',
     'catalog_book_title'=> 'Library - Catalog',
     'catalog_by_seaction_title'=> 'Library - Catalog by Section ',
 
@@ -74,7 +74,7 @@ return [
     'books' =>  'Books',
     'book' =>  'Book',
     'project_periodic' => 'FINAL PROJECT / PERIODIC',
-    'sections' =>  'Sections',
+    'sections' =>  'Sections.',
     'final_project' => 'Final project',
 
     'see_content'=>'Content',
@@ -120,6 +120,7 @@ return [
     'excellence_years' => '30 years of excellence and impact',
     'mission_desc' => 'Training the leaders of tomorrow, encouraging innovation, and building a generation capable of influencing the world with vision, knowledge, and determination.',
     'text_theses' => 'The library makes available the theses of graduated students, which can be consulted on-site in printed format',
+    'text_title' => 'List and title of thesis',
     'our_team' => 'Our team',
     'staff_desc' => 'Discover the members of the university library staff, their areas of expertise, and their responsibilities in managing documentary resources and student services.',
 

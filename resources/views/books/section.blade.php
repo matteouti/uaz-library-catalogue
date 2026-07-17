@@ -14,7 +14,7 @@
         <div class="bg-white rounded-2xl shadow p-4 sticky top-24">
 
             <h3 class="text-sm font-semibold text-gray-500 mb-4 uppercase tracking-wide">
-                📂 {{ __('text.sections') }}
+                📂 {{ __('text.sections') }}.
             </h3>
 
             <div class="space-y-2 max-h-[70vh] overflow-y-auto pr-2">
@@ -23,27 +23,31 @@
                 @endphp
                 @foreach($sortedSections  as $section)
 
-                    <a href="{{ route('books.bySection', ['section' => $section->idsection]) }}"
-                       class="flex justify-between items-center px-3 py-2 rounded-lg text-sm transition-all
+                    @if($section->total > 0)
+                        <a href="{{ route('books.bySection', ['section' => $section->idsection]) }}"
+                            class="flex justify-between items-center px-3 py-2 rounded-lg text-sm transition-all
 
-                       {{ $currentSection == $section->idsection
-                            ? 'bg-blue-600 text-white shadow border-l-4 border-blue-800'
-                            : 'text-gray-700 hover:bg-blue-50 hover:text-blue-600' }}">
-
-                        <span class="truncate">
-                            {{ $section->section_libelle }}
-                        </span>
-
-                        <span class="text-xs px-2 py-0.5 rounded-full
                             {{ $currentSection == $section->idsection
-                                ? 'bg-white/20 text-white'
-                                : 'bg-gray-100 text-gray-600' }}">
+                                    ? 'bg-blue-600 text-white shadow border-l-4 border-blue-800'
+                                    : 'text-gray-700 hover:bg-blue-50 hover:text-blue-600' }}">
 
-                            {{ $section->total }}
+                                <span class="truncate">
+                                    {{ $section->section_libelle }}
+                                </span>
 
-                        </span>
+                                <span class="text-xs px-2 py-0.5 rounded-full
+                                    {{ $currentSection == $section->idsection
+                                        ? 'bg-white/20 text-white'
+                                        : 'bg-gray-100 text-gray-600' }}">
 
-                    </a>
+                                    {{ $section->total }}
+
+                                </span>
+
+                        </a>
+                    @endif
+
+
 
                 @endforeach
 

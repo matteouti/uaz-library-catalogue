@@ -100,86 +100,89 @@
 
                     </p>
 
-<!-- STATS + text_theses -->
-<div
-    class="animate-fade-up animation-delay-1000
-           flex flex-wrap lg:flex-nowrap items-center gap-4 pt-3">
+                    <!-- STATS + text_theses -->
+                    <div
+                        class="animate-fade-up animation-delay-1000
+                            flex flex-wrap lg:flex-nowrap items-center gap-4 pt-3">
 
-    <!-- STAT -->
-    <div
-        class="group flex items-center gap-3
-               px-4 py-3 rounded-2xl
-               bg-white/10 backdrop-blur-xl
-               border border-white/15
-               shadow-xl
-               hover:bg-white/15 hover:scale-[1.02]
-               transition duration-300">
+                        <!-- STAT -->
+                        <div
+                            class="group flex items-center gap-3
+                                px-4 py-3 rounded-2xl
+                                bg-white/10 backdrop-blur-xl
+                                border border-white/15
+                                shadow-xl
+                                hover:bg-white/15 hover:scale-[1.02]
+                                transition duration-300">
 
-        <div
-            class="text-3xl md:text-4xl
-                   font-black
-                   leading-none
-                   text-white">
+                            <div
+                                class="text-3xl md:text-4xl
+                                    font-black
+                                    leading-none
+                                    text-white">
 
-            3K+
+                                3K+
 
-        </div>
+                            </div>
 
-        <div
-            class="text-[10px] md:text-[11px]
-                   uppercase
-                   tracking-[0.18em]
-                   text-gray-300
-                   leading-tight">
+                            <div
+                                class="text-[10px] md:text-[11px]
+                                    uppercase
+                                    tracking-[0.18em]
+                                    text-gray-300
+                                    leading-tight">
 
-            {{ __('text.students') }}<br>
-            {{ __('text.graduates') }}
+                                {{ __('text.students') }}<br>
+                                {{ __('text.graduates') }}
 
-        </div>
+                            </div>
 
-    </div>
+                        </div>
 
-    <!-- text_theses -->
-    <!-- text_theses -->
-    <div
-        class="group
-            flex-1
-            max-w-4xl
+                        <!-- text_theses -->
+                        <!-- text_theses
+                        <div
+                            class="group
+                                flex-1
+                                max-w-4xl
 
-            flex items-center gap-3
+                                flex items-center gap-3
 
-            px-5 py-2
+                                px-5 py-2
 
-            rounded-2xl
+                                rounded-2xl
 
-            bg-gradient-to-r from-blue-500/20 to-indigo-500/20
-            backdrop-blur-xl
-            border border-blue-300/30
+                                bg-gradient-to-r from-blue-500/20 to-indigo-500/20
+                                backdrop-blur-xl
+                                border border-blue-300/30
 
-            shadow-lg
+                                shadow-lg
 
-            hover:from-blue-500/30
-            hover:to-indigo-500/30
+                                hover:from-blue-500/30
+                                hover:to-indigo-500/30
 
-            transition-all duration-300">
+                                transition-all duration-300">
 
-        <span class="text-lg shrink-0">
-            📚
-        </span>
+                            <span class="text-lg shrink-0">
+                                📚
+                            </span>
 
-        <span
-            class="text-sm md:text-base
-                font-semibold
-                text-white
-                leading-snug">
+                            <span
+                                class="text-sm md:text-base
+                                    font-semibold
+                                    text-white
+                                    leading-snug">
 
-            {{ __('text.text_theses') }}
+                                {{ __('text.text_theses') }}
 
-        </span>
 
-    </div>
 
-</div>
+                            </span>
+
+                        </div>
+                        -->
+
+                    </div>
 
                 </div>
 
@@ -459,6 +462,29 @@
 
     </div>
 
+
+    <!-- =======================================
+        PROMOTIONS - Listes et titres de mémoires
+    ======================================= -->
+    <div class="py-1.">
+        <div class="max-w-4xl mx-auto text-center px-6">
+
+
+
+            <h2 class="mt-4 text-3xl md:text-4xl font-extrabold text-slate-800 tracking-tight">
+                Promotions.
+            </h2>
+
+            <p class="mt-3 text-lg text-slate-600">
+                 {{ __('text.text_title') }}
+            </p>
+
+            <div class="mt-6 flex justify-center">
+                <div class="w-24 h-1 rounded-full bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500"></div>
+            </div>
+
+        </div>
+    </div>
 
 
     <!-- TIMELINE -->
