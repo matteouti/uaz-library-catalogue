@@ -53,14 +53,14 @@
 
 
                 <!-- CATALOGUE DROPDOWN -->
-                <div class="relative group">
+                <div class="relative desktop-dropdown">
 
                     <!-- TRIGGER -->
                     <div
-                        class="relative flex items-center gap-2 text-sm font-bold cursor-pointer
+                        class="desktop-trigger relative flex items-center gap-2 text-sm font-bold cursor-pointer
                         {{ request()->is('books*') || request()->is('sections*')
-                         ? 'text-blue-600'
-                          : 'text-gray-700 hover:text-blue-600' }}">
+                            ? 'text-blue-600'
+                            : 'text-gray-700 hover:text-blue-600' }}">
 
                         {{ __('text.catalogue') }}
 
@@ -79,9 +79,8 @@
                     </div>
 
                     <!-- DROPDOWN -->
-                    <div class="absolute left-0 top-full mt-3 opacity-0 invisible translate-y-2
-                                group-hover:opacity-100 group-hover:visible group-hover:translate-y-0
-                                transition-all duration-200">
+                    <div class="desktop-submenu absolute left-0 top-full mt-3 opacity-0 invisible translate-y-2
+                        transition-all duration-200">
 
                         <div class="w-72 bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden">
 
@@ -161,10 +160,10 @@
 
 
                 <!-- A PROPOS DROPDOWN -->
-                <div class="relative group">
+                <div class="relative desktop-dropdown">
 
                     <!-- TRIGGER -->
-                    <div class="relative flex items-center gap-2 text-sm font-bold cursor-pointer
+                    <div class="desktop-trigger relative flex items-center gap-2 text-sm font-bold cursor-pointer
                         {{ request()->is('staff') || request()->is('faq') ? 'text-blue-600' : 'text-gray-700 hover:text-blue-600' }}">
 
                         {{ __('text.about_us') }}
@@ -184,10 +183,8 @@
                     </div>
 
                     <!-- DROPDOWN -->
-                    <div class="absolute left-0 top-full mt-3 opacity-0 invisible translate-y-2
-                                group-hover:opacity-100 group-hover:visible group-hover:translate-y-0
-                                transition-all duration-200">
-
+                    <div class="desktop-submenu absolute left-0 top-full mt-3 opacity-0 invisible translate-y-2
+                         transition-all duration-200">
                         <div class="w-64 bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden">
 
                             <!-- Personnel -->
@@ -528,5 +525,38 @@ document.addEventListener('DOMContentLoaded', () => {
 
     });
 
+});
+document.querySelectorAll('.desktop-dropdown').forEach(dropdown => {
+
+    const trigger = dropdown.querySelector('.desktop-trigger');
+    const submenu = dropdown.querySelector('.desktop-submenu');
+
+    trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+
+        // Fermer tous les autres menus
+        document.querySelectorAll('.desktop-submenu').forEach(menu => {
+            if (menu !== submenu) {
+                menu.classList.remove('opacity-100', 'visible', 'translate-y-0');
+                menu.classList.add('opacity-0', 'invisible', 'translate-y-2');
+            }
+        });
+
+        submenu.classList.toggle('opacity-100');
+        submenu.classList.toggle('visible');
+        submenu.classList.toggle('translate-y-0');
+
+        submenu.classList.toggle('opacity-0');
+        submenu.classList.toggle('invisible');
+        submenu.classList.toggle('translate-y-2');
+    });
+});
+
+// Fermer lorsqu'on clique ailleurs
+document.addEventListener('click', () => {
+    document.querySelectorAll('.desktop-submenu').forEach(menu => {
+        menu.classList.remove('opacity-100', 'visible', 'translate-y-0');
+        menu.classList.add('opacity-0', 'invisible', 'translate-y-2');
+    });
 });
 </script>

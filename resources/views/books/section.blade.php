@@ -57,10 +57,37 @@
 
     </div>
 
+
+
     <!-- ===================== -->
     <!-- CONTENT -->
     <!-- ===================== -->
     <div class="lg:col-span-3 space-y-6">
+
+        <!-- Mobile uniquement -->
+        <div class="lg:hidden">
+
+            <label class="block text-sm font-semibold text-gray-600 mb-2">
+                📂 {{ __('text.sections') }}
+            </label>
+
+            <select
+                onchange="if(this.value) window.location.href=this.value"
+                class="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 shadow-sm focus:ring-2 focus:ring-blue-500">
+
+                @foreach($sections->where('total', '>', 0) as $section)
+                    <option
+                        value="{{ route('books.bySection', ['section' => $section->idsection]) }}"
+                        {{ $currentSection == $section->idsection ? 'selected' : '' }}>
+
+                        {{ $section->section_libelle }} ({{ $section->total }})
+
+                    </option>
+                @endforeach
+
+            </select>
+
+        </div>
 
         <!-- HEADER -->
         <div class="text-center space-y-4">
@@ -315,6 +342,11 @@ document.addEventListener('click', function(e) {
 #suggestions div:hover {
     transform: translateX(3px);
     transition: 0.2s;
+}
+@media (min-width: 1024px) {
+    .lg\:hidden {
+        display: none;
+    }
 }
 </style>
 

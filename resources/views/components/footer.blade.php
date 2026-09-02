@@ -362,26 +362,30 @@
                         </a>
                     </div>
 
-                </div>
+                </div>r
 
                 <!-- STANDARD -->
                 <div class="flex items-start gap-3 group p-3 rounded-xl
                             bg-white/5 border border-white/10
                             hover:border-green-500/30 hover:bg-white/10 transition">
 
-                    <span class="text-green-400 text-lg group-hover:scale-110 transition">
+                    <span class="text-green-400 text-lg group-hover:scale-110 transition shrink-0">
                         <i class="fa-solid fa-envelope-circle-check"></i>
                     </span>
 
-                    <div>
+                    <div class="min-w-0 flex-1">
                         <p class="text-white font-semibold">
                             Standard
                         </p>
 
                         <a href="mailto:librarystandard@zurcher.edu.mg"
-                        class="flex items-center gap-2 text-gray-200 hover:text-green-400 transition font-medium mt-1">
-                            <i class="fa-regular fa-envelope text-xs"></i>
-                            <span>librarystandard@zurcher.edu.mg</span>
+                        class="flex items-start gap-2 text-gray-200 hover:text-green-400
+                                transition font-medium mt-1 min-w-0">
+                            <i class="fa-regular fa-envelope text-xs mt-1 shrink-0"></i>
+
+                            <span class="break-all text-sm sm:text-base">
+                                librarystandard@zurcher.edu.mg
+                            </span>
                         </a>
                     </div>
 
@@ -392,19 +396,23 @@
                             bg-white/5 border border-white/10
                             hover:border-indigo-500/30 hover:bg-white/10 transition">
 
-                    <span class="text-indigo-400 text-lg group-hover:scale-110 transition">
+                    <span class="text-indigo-400 text-lg group-hover:scale-110 transition shrink-0">
                         <i class="fa-solid fa-laptop-code"></i>
                     </span>
 
-                    <div>
+                    <div class="min-w-0 flex-1">
                         <p class="text-white font-semibold">
                             Technique
                         </p>
 
                         <a href="mailto:matteouti.ran@zurcher.edu.mg"
-                        class="flex items-center gap-2 text-gray-200 hover:text-indigo-400 transition font-medium mt-1">
-                            <i class="fa-regular fa-envelope text-xs"></i>
-                            <span>matteouti.ran@zurcher.edu.mg</span>
+                        class="flex items-start gap-2 text-gray-200 hover:text-indigo-400
+                                transition font-medium mt-1 min-w-0">
+                            <i class="fa-regular fa-envelope text-xs mt-1 shrink-0"></i>
+
+                            <span class="break-all text-sm sm:text-base">
+                                matteouti.ran@zurcher.edu.mg
+                            </span>
                         </a>
                     </div>
 

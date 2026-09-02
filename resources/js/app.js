@@ -1,2 +1,2 @@
 //
-import 'jsvectormap/dist/css/jsvectormap.min.css';
+//import 'jsvectormap/dist/css/jsvectormap.min.css';
