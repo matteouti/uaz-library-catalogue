@@ -150,7 +150,7 @@
             <div class="pt-24 px-6 pb-7">
 
                 <span class="inline-block bg-sky-100 text-sky-700 text-xs font-semibold px-3 py-1 rounded-full">
-                  Service Gestion des collections et Traitement documentaire (Physique)
+                  Service Circulation, Consultation et Périodiques
                 </span>
 
                 <h2 class="text-2xl font-black text-gray-800 mt-4 leading-snug">
@@ -172,12 +172,11 @@
 
                     <ul class="space-y-3 text-sm text-gray-600 leading-relaxed">
 
-                        <li>Organisation des colléctions</li>
+                        <li>Gestion du prêt et du retour des documents</li>
 
                         <li>Enregistrement des documents</li>
 
-                        <li>Assistance (Education, Psychologie, Sociologie, Phylosophie et EGW - REF)</li>
-
+                        <li>Assistance documentaire spécialisée (Education, Psychologie, Sociologie et Nursing)</li>
 
 
                     </ul>
@@ -214,7 +213,7 @@
             <div class="pt-24 px-6 pb-7">
 
                 <span class="inline-block bg-violet-100 text-violet-700 text-xs font-semibold px-3 py-1 rounded-full">
-                    Services aux usagers - Traitement documentaire (Intellectuel)
+                    Service Gestion des collections et Traitement documentaire (Physique)
                 </span>
 
                 <h2 class="text-2xl font-black text-gray-800 mt-4 leading-snug">
@@ -236,11 +235,11 @@
 
                     <ul class="space-y-3 text-sm text-gray-600 leading-relaxed">
 
-                        <li>Acceuil et orientation</li>
+                        <li>Organisation des colléctions</li>
 
                         <li>Enregistrement des documents</li>
 
-                        <li>Assistance (Communication, Langue et Droit -REF) </li>
+                        <li>Assistance documentaire spécialisée (Communication, Langue et Droit) </li>
 
 
 
@@ -264,7 +263,7 @@
                     <div class="p-2 bg-white rounded-3xl shadow-xl ring-4 ring-white">
 
                         <img
-                            src="{{ asset('images/profil/faly.jpeg') }}"
+                            src="{{ asset('images/profil/meriel.jpeg') }}"
                             alt="Personnel"
                             class="w-32 h-32 object-cover rounded-2xl"
                         >
@@ -278,14 +277,14 @@
             <div class="pt-24 px-6 pb-7">
 
                 <span class="inline-block bg-amber-100 text-amber-700 text-xs font-semibold px-3 py-1 rounded-full">
-                    Service Circulation, Consultation et Périodiques
+                    Services aux usagers - Traitement documentaire (Intellectuel)
                 </span>
 
                 <h2 class="text-2xl font-black text-gray-800 mt-4 leading-snug">
-                     Veregnantsoa Mamonjiazy
+                     Meriel
                 </h2>
                 <span class="block mt-1 text-lg md:text-xl font-medium text-gray-500 tracking-wide">
-                     FALY Sahinana
+
                 </span>
 
                 <p class="text-blue-600 font-semibold mt-2">
@@ -300,11 +299,11 @@
 
                     <ul class="space-y-3 text-sm text-gray-600 leading-relaxed">
 
-                        <li>Gestion du prêt et du retour des documents</li>
+                        <li>Acceuil et orientation</li>
 
                         <li>Gestion des périodiques</li>
 
-                        <li> Assistance documentaire spécialisée Théologie et Réferences Théologie</li>
+                        <li> Assistance documentaire spécialisée (Théologie, Réferences et Ellen G.White </li>
 
 
 
@@ -367,8 +366,7 @@
 
                         <li>Support informatique et développement</li>
 
-                        <li> Assistance aux usagers: Informatique, Gestion et REF </li>
-
+                        <li>Assistance documentaire spécialisée (Informatique et  Gestion) </li>
 
                         <li>Maintenance technique </li>
 
@@ -433,7 +431,7 @@
 
             </div>
         </div>
-        <!-- BENEVOLE 2 -->
+        <!-- BENEVOLE 2
         <div class="group relative bg-white rounded-[32px] border border-dashed border-gray-200 shadow-sm hover:shadow-2xl transition duration-500 overflow-hidden reveal-card">
 
             <div class="h-32 bg-gradient-to-r from-indigo-400 to-blue-400"></div>
@@ -485,6 +483,7 @@
 
             </div>
         </div>
+         -->
 
 
 
@@ -643,20 +642,20 @@
                                     </p>
 
                                     <p class="text-white font-semibold text-sm">
-                                        FALY Sahinana Veregnantsoa Mamonjiazy
+                                        Meriel
                                     </p>
 
                                      <a href="mailto:library@zurcher.edu.mg"
                                     class="block text-gray-400 hover:text-blue-300 text-xs break-all transition">
                                         librarystandard@zurcher.edu.mg
                                     </a>
-                                    <a href="mailto:sahinana.fal@zurcher.edu.mg"
+                                    <a href="mailto:meriel@zurcher.edu.mg"
                                     class="block text-gray-400 hover:text-amber-300 text-xs break-all transition">
-                                        sahinana.fal@zurcher.edu.mg
+                                        meriel@zurcher.edu.mg
                                     </a>
                                      <a href="tel:+261387157330"
                                     class="block text-gray-400 hover:text-green-400 text-xs transition">
-                                        (+261) 38 71 573 30
+                                        (+261) 38 18 417 32
                                     </a>
                                 </div>
 

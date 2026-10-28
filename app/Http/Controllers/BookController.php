@@ -257,20 +257,27 @@ class BookController extends Controller
     }
 
 
-    /*public function bySection(Request $request)
-    {
-        // 📌 Section (sécurisée)
-        $sectionId = (int) $request->input('section', 27);
 
-        // 🔍 Recherche
+        public function bySection(Request $request)
+    {
+        $sectionId = (int) $request->input('section', 27);
         $search = trim($request->input('search'));
 
-        // 📚 Base query
         $query = Notice::query()
+            ->select([
+                'notice_id',
+                'tit1',
+                'tit4',
+                'year',
+                'npages',
+                'n_contenu',
+                'index_n_gen'
+            ])
             ->with([
-                'authors',
-                'exemplaires.section',
-                'exemplaires.type'
+                'authors:author_id,author_name,author_rejete',
+                'exemplaires:expl_id,expl_notice,expl_cote,expl_section,expl_typdoc',
+                'exemplaires.section:idsection,section_libelle',
+                'exemplaires.type:idtyp_doc,tdoc_libelle'
             ])
             ->whereHas('exemplaires', function ($q) use ($sectionId) {
                 $q->where('expl_section', $sectionId);
@@ -278,43 +285,104 @@ class BookController extends Controller
             ->whereNotNull('tit1');
 
         // =====================================================
-        // 🔍 RECHERCHE
+        // 🔍 SEARCH OPTIMISÉ
         // =====================================================
-        if (!empty($search)) {
+        if ($search) {
 
             $normalized = Str::lower($search);
+            $keywords = array_filter(explode(' ', $normalized));
 
-            $query->where(function ($q) use ($normalized) {
+            $query->where(function ($q) use ($keywords) {
 
-                $q->whereRaw('LOWER(tit1) LIKE ?', ["%{$normalized}%"])
-                ->orWhereRaw('LOWER(tit4) LIKE ?', ["%{$normalized}%"])
+                foreach ($keywords as $word) {
 
-                ->orWhereHas('authors', function ($a) use ($normalized) {
-                    $a->whereRaw('LOWER(author_name) LIKE ?', ["%{$normalized}%"])
-                        ->orWhereRaw('LOWER(author_rejete) LIKE ?', ["%{$normalized}%"]);
-                });
+                    $q->where(function ($sub) use ($word) {
+
+                        $like = "%{$word}%";
+
+                        $sub->where('tit1', 'LIKE', $like)
+                            ->orWhere('tit4', 'LIKE', $like)
+                            ->orWhere('n_resume', 'LIKE', $like)
+                            ->orWhere('n_contenu', 'LIKE', $like)
+                            ->orWhere('index_l', 'LIKE', $like)
+                            ->orWhere('index_matieres', 'LIKE', $like);
+
+                    });
+
+                }
 
             });
+
+            // 🔍 auteurs
+            $query->orWhereHas('authors', function ($q) use ($keywords) {
+
+                foreach ($keywords as $word) {
+
+                    $q->where(function ($sub) use ($word) {
+
+                        $like = "%{$word}%";
+
+                        $sub->where('author_name', 'LIKE', $like)
+                            ->orWhere('author_rejete', 'LIKE', $like)
+                            ->orWhere('index_author', 'LIKE', $like);
+
+                    });
+
+                }
+
+            });
+
+            // =====================================================
+            // ⭐ SCORE PERTINENCE
+            // =====================================================
+            $scoreSql = [];
+
+            foreach ($keywords as $word) {
+                $safe = addslashes($word);
+
+                $scoreSql[] = "
+                    (CASE
+                        WHEN tit1 LIKE '{$safe}%' THEN 50
+                        WHEN tit1 LIKE '%{$safe}%' THEN 30
+                        WHEN tit4 LIKE '%{$safe}%' THEN 20
+                        WHEN index_l LIKE '%{$safe}%' THEN 10
+                        ELSE 0
+                    END)
+                ";
+            }
+
+            $scoreExpression = implode(' + ', $scoreSql);
+
+            $query->addSelect(DB::raw("($scoreExpression) as relevance_score"))
+                ->orderByDesc('relevance_score')
+                ->orderByDesc('year')
+                ->orderBy('tit1');
+
+        } else {
+
+            // ⚡ fallback rapide (pas de random lourd ici)
+            $query->orderByDesc('year');
         }
 
         // =====================================================
         // 📄 PAGINATION
         // =====================================================
         $books = $query
-            ->orderBy('tit1')
-            ->paginate(50)
+            ->paginate(20)
             ->withQueryString();
 
         // =====================================================
-        // 📊 SECTIONS + COUNT
+        // 📊 SECTIONS OPTIMISÉES
         // =====================================================
         $sections = DB::table('docs_section as s')
-            ->leftJoin('exemplaires as e', 's.idsection', '=', 'e.expl_section')
-            ->select(
+            ->select([
                 's.idsection',
                 's.section_libelle',
                 DB::raw('COUNT(e.expl_id) as total')
-            )
+            ])
+            ->leftJoin('exemplaires as e', function ($join) {
+                $join->on('s.idsection', '=', 'e.expl_section');
+            })
             ->groupBy('s.idsection', 's.section_libelle')
             ->orderBy('s.section_libelle')
             ->get();
@@ -325,169 +393,9 @@ class BookController extends Controller
             'currentSection' => $sectionId,
             'search' => $search
         ]);
-    }*/
-        public function bySection(Request $request)
-{
-    $sectionId = (int) $request->input('section', 27);
-    $search = trim($request->input('search'));
-
-    $query = Notice::query()
-        ->select([
-            'notice_id',
-            'tit1',
-            'tit4',
-            'year',
-            'npages',
-            'n_contenu',
-            'index_n_gen'
-        ])
-        ->with([
-            'authors:author_id,author_name,author_rejete',
-            'exemplaires:expl_id,expl_notice,expl_cote,expl_section,expl_typdoc',
-            'exemplaires.section:idsection,section_libelle',
-            'exemplaires.type:idtyp_doc,tdoc_libelle'
-        ])
-        ->whereHas('exemplaires', function ($q) use ($sectionId) {
-            $q->where('expl_section', $sectionId);
-        })
-        ->whereNotNull('tit1');
-
-    // =====================================================
-    // 🔍 SEARCH OPTIMISÉ
-    // =====================================================
-    if ($search) {
-
-        $normalized = Str::lower($search);
-        $keywords = array_filter(explode(' ', $normalized));
-
-        $query->where(function ($q) use ($keywords) {
-
-            foreach ($keywords as $word) {
-
-                $q->where(function ($sub) use ($word) {
-
-                    $like = "%{$word}%";
-
-                    $sub->where('tit1', 'LIKE', $like)
-                        ->orWhere('tit4', 'LIKE', $like)
-                        ->orWhere('n_resume', 'LIKE', $like)
-                        ->orWhere('n_contenu', 'LIKE', $like)
-                        ->orWhere('index_l', 'LIKE', $like)
-                        ->orWhere('index_matieres', 'LIKE', $like);
-
-                });
-
-            }
-
-        });
-
-        // 🔍 auteurs
-        $query->orWhereHas('authors', function ($q) use ($keywords) {
-
-            foreach ($keywords as $word) {
-
-                $q->where(function ($sub) use ($word) {
-
-                    $like = "%{$word}%";
-
-                    $sub->where('author_name', 'LIKE', $like)
-                        ->orWhere('author_rejete', 'LIKE', $like)
-                        ->orWhere('index_author', 'LIKE', $like);
-
-                });
-
-            }
-
-        });
-
-        // =====================================================
-        // ⭐ SCORE PERTINENCE
-        // =====================================================
-        $scoreSql = [];
-
-        foreach ($keywords as $word) {
-            $safe = addslashes($word);
-
-            $scoreSql[] = "
-                (CASE
-                    WHEN tit1 LIKE '{$safe}%' THEN 50
-                    WHEN tit1 LIKE '%{$safe}%' THEN 30
-                    WHEN tit4 LIKE '%{$safe}%' THEN 20
-                    WHEN index_l LIKE '%{$safe}%' THEN 10
-                    ELSE 0
-                END)
-            ";
-        }
-
-        $scoreExpression = implode(' + ', $scoreSql);
-
-        $query->addSelect(DB::raw("($scoreExpression) as relevance_score"))
-            ->orderByDesc('relevance_score')
-            ->orderByDesc('year')
-            ->orderBy('tit1');
-
-    } else {
-
-        // ⚡ fallback rapide (pas de random lourd ici)
-        $query->orderByDesc('year');
     }
 
-    // =====================================================
-    // 📄 PAGINATION
-    // =====================================================
-    $books = $query
-        ->paginate(20)
-        ->withQueryString();
 
-    // =====================================================
-    // 📊 SECTIONS OPTIMISÉES
-    // =====================================================
-    $sections = DB::table('docs_section as s')
-        ->select([
-            's.idsection',
-            's.section_libelle',
-            DB::raw('COUNT(e.expl_id) as total')
-        ])
-        ->leftJoin('exemplaires as e', function ($join) {
-            $join->on('s.idsection', '=', 'e.expl_section');
-        })
-        ->groupBy('s.idsection', 's.section_libelle')
-        ->orderBy('s.section_libelle')
-        ->get();
-
-    return view('books.section', [
-        'books' => $books,
-        'sections' => $sections,
-        'currentSection' => $sectionId,
-        'search' => $search
-    ]);
-}
-
-    /*public function autocomplete(Request $request)
-    {
-        $search = trim($request->input('q'));
-        $sectionId = (int) $request->input('section');
-
-        // ⛔ éviter requêtes inutiles
-        if (strlen($search) < 2) {
-            return response()->json([]);
-        }
-
-        $normalized = Str::lower($search);
-
-        $results = Notice::query()
-            ->whereHas('exemplaires', function ($q) use ($sectionId) {
-                $q->where('expl_section', $sectionId);
-            })
-            ->where(function ($q) use ($normalized) {
-                $q->whereRaw('LOWER(tit1) LIKE ?', ["%{$normalized}%"])
-                ->orWhereRaw('LOWER(tit4) LIKE ?', ["%{$normalized}%"]);
-            })
-            ->limit(6)
-            ->get(['notice_id', 'tit1']);
-
-        return response()->json($results);
-    }*/
         public function autocomplete(Request $request)
     {
         $search = trim($request->input('q'));

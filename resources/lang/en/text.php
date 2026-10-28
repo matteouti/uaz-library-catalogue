@@ -20,6 +20,7 @@ return [
     'search' => 'Search',
 
     'home' => 'Home',
+    'explore' => 'Explore',
     'catalogue' => 'Catalogue',
     //'graduating_classes' =>'Graduating Classes',*
     'graduating_classes' =>'Alumni',
@@ -55,6 +56,9 @@ return [
     'find_document' => 'Find a document',
     'books_by_section' => 'Books by section',
     'explore_category' => 'Explore by category',
+    'academic_resources' => 'Academic resources',
+    'electronic_books' => 'Electronic books',
+    'documentary_databases' => 'Documentary databases',
 
     'loan_and_renewal' => 'Borrowing & Renewal',
 
@@ -74,7 +78,7 @@ return [
     'books' =>  'Books',
     'book' =>  'Book',
     'project_periodic' => 'FINAL PROJECT / PERIODIC',
-    'sections' =>  'Sections.',
+    'sections' =>  'Sections',
     'final_project' => 'Final project',
 
     'see_content'=>'Content',

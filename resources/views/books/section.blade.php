@@ -4,132 +4,58 @@
 
 @section('content')
 
-<div class="max-w-7xl mx-auto px-6 py-6 grid lg:grid-cols-4 gap-6">
 
-    <!-- ===================== -->
-    <!-- SIDEBAR SECTIONS -->
-    <!-- ===================== -->
-    <div class="lg:col-span-1 hidden lg:block">
+      <!-- <div class="max-w-7xl mx-auto px-6 py-6 grid lg:grid-cols-4 gap-6"> -->
+<div class="w-full max-w-[1800px] mx-auto px-4 lg:px-6 py-6">
 
-        <div class="bg-white rounded-2xl shadow p-4 sticky top-24">
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
 
-            <h3 class="text-sm font-semibold text-gray-500 mb-4 uppercase tracking-wide">
-                📂 {{ __('text.sections') }}.
-            </h3>
+        <!-- ===================== -->
+        <!-- SIDEBAR SECTIONS -->
+        <!-- ===================== -->
+        <div class="hidden lg:block lg:col-span-1 self-stretch">
 
-            <div class="space-y-2 max-h-[70vh] overflow-y-auto pr-2">
-                @php
-                    $sortedSections = $sections->sortByDesc(fn($s) => $s->idsection == $currentSection);
-                @endphp
-                @foreach($sortedSections  as $section)
+            <div class="bg-white rounded-2xl shadow p-4
+            sticky top-24
+            max-h-[calc(100vh-7rem)]
+            flex flex-col">
+                <h3 class="text-sm font-semibold text-gray-500 mb-4 uppercase tracking-wide">
+                    📂 {{ __('text.sections') }}
+                </h3>
 
-                    @if($section->total > 0)
-                        <a href="{{ route('books.bySection', ['section' => $section->idsection]) }}"
-                            class="flex justify-between items-center px-3 py-2 rounded-lg text-sm transition-all
+                <div class="space-y-2 overflow-y-auto overflow-x-hidden pr-2 flex-1 min-h-0">
+                    @php
+                        $sortedSections = $sections->sortByDesc(fn($s) => $s->idsection == $currentSection);
+                    @endphp
+                    @foreach($sortedSections  as $section)
 
-                            {{ $currentSection == $section->idsection
-                                    ? 'bg-blue-600 text-white shadow border-l-4 border-blue-800'
-                                    : 'text-gray-700 hover:bg-blue-50 hover:text-blue-600' }}">
+                        @if($section->total > 0)
+                            <a href="{{ route('books.bySection', ['section' => $section->idsection]) }}"
+                                class="flex justify-between items-center px-3 py-2 rounded-lg text-sm transition-all
 
-                                <span class="truncate">
-                                    {{ $section->section_libelle }}
-                                </span>
+                                {{ $currentSection == $section->idsection
+                                        ? 'bg-blue-600 text-white shadow border-l-4 border-blue-800'
+                                        : 'text-gray-700 hover:bg-blue-50 hover:text-blue-600' }}">
 
-                                <span class="text-xs px-2 py-0.5 rounded-full
-                                    {{ $currentSection == $section->idsection
-                                        ? 'bg-white/20 text-white'
-                                        : 'bg-gray-100 text-gray-600' }}">
+                                    <span class="truncate">
+                                        {{ $section->section_libelle }}
+                                    </span>
 
-                                    {{ $section->total }}
+                                    <span class="text-xs px-2 py-0.5 rounded-full
+                                        {{ $currentSection == $section->idsection
+                                            ? 'bg-white/20 text-white'
+                                            : 'bg-gray-100 text-gray-600' }}">
 
-                                </span>
+                                        {{ $section->total }}
 
-                        </a>
-                    @endif
+                                    </span>
 
-
-
-                @endforeach
-
-            </div>
-
-        </div>
-
-    </div>
+                            </a>
+                        @endif
 
 
 
-    <!-- ===================== -->
-    <!-- CONTENT -->
-    <!-- ===================== -->
-    <div class="lg:col-span-3 space-y-6">
-
-        <!-- Mobile uniquement -->
-        <div class="lg:hidden">
-
-            <label class="block text-sm font-semibold text-gray-600 mb-2">
-                📂 {{ __('text.sections') }}
-            </label>
-
-            <select
-                onchange="if(this.value) window.location.href=this.value"
-                class="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 shadow-sm focus:ring-2 focus:ring-blue-500">
-
-                @foreach($sections->where('total', '>', 0) as $section)
-                    <option
-                        value="{{ route('books.bySection', ['section' => $section->idsection]) }}"
-                        {{ $currentSection == $section->idsection ? 'selected' : '' }}>
-
-                        {{ $section->section_libelle }} ({{ $section->total }})
-
-                    </option>
-                @endforeach
-
-            </select>
-
-        </div>
-
-        <!-- HEADER -->
-        <div class="text-center space-y-4">
-
-            <h1 class="text-3xl font-bold text-gray-800">
-                📚 {{ __('text.catalog_by_section') }}
-            </h1>
-
-            <p class="text-gray-500 text-sm">
-                {{ __('text.quickly_search') }}
-            </p>
-
-            <!-- SEARCH -->
-            <div class="flex justify-center">
-
-                <div class="w-full max-w-2xl relative">
-
-                    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
-                        🔍
-                    </span>
-
-                    <input
-                        type="text"
-                        id="liveSearch"
-                        value="{{ $search }}"
-                        placeholder="{{ __('text.search_book') }}"
-                        autocomplete="off"
-                        class="w-full pl-10 pr-12 py-3 rounded-2xl border border-gray-200
-                               bg-white shadow-sm focus:ring-2 focus:ring-blue-500 outline-none"
-                    >
-
-                    <!-- Suggestions -->
-                    <div id="suggestions"
-                         class="absolute w-full bg-white border mt-2 rounded-2xl shadow-lg hidden z-50 max-h-60 overflow-y-auto">
-                    </div>
-
-                    <!-- Loader -->
-                    <span id="loader" class="absolute right-4 top-1/2 -translate-y-1/2 hidden">
-                        <svg class="animate-spin h-5 w-5 text-blue-600" viewBox="0 0 24 24">
-                            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
-                        </svg>
-                    </span>
+                    @endforeach
 
                 </div>
 
@@ -137,18 +63,105 @@
 
         </div>
 
-        <!-- LIVRES -->
-        <div id="booksContainer" class=" transition-opacity duration-200">
-            @include('books.partials.books-list')
-        </div>
 
-        <!-- PAGINATION -->
-        <div id="paginationContainer">
-            {{ $books->links() }}
-        </div>
 
+        <!-- ===================== -->
+        <!-- CONTENT -->
+        <!-- ===================== -->
+        <div class="lg:col-span-3 min-w-0 space-y-4">
+
+            <!-- Mobile uniquement -->
+            <div class="lg:hidden">
+
+                <label class="block text-sm font-semibold text-gray-600 mb-2">
+                    📂 {{ __('text.sections') }}
+                </label>
+
+                <select
+                    onchange="if(this.value) window.location.href=this.value"
+                    class="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 shadow-sm focus:ring-2 focus:ring-blue-500">
+
+                    @foreach($sections->where('total', '>', 0) as $section)
+                        <option
+                            value="{{ route('books.bySection', ['section' => $section->idsection]) }}"
+                            {{ $currentSection == $section->idsection ? 'selected' : '' }}>
+
+                            {{ $section->section_libelle }} ({{ $section->total }})
+
+                        </option>
+                    @endforeach
+
+                </select>
+
+            </div>
+
+            <!-- HEADER -->
+            <div class="sticky top-16 z-40
+            bg-white/95 backdrop-blur-md
+            border-b border-gray-200
+            rounded-b-2xl
+            px-3 py-3
+            text-center space-y-2
+            shadow-sm">
+
+                <h1 class="text-3xl font-bold text-gray-800">
+                    📚 {{ __('text.catalog_by_section') }}
+                </h1>
+
+                <p class="text-gray-500 text-sm">
+                    {{ __('text.quickly_search') }}
+                </p>
+
+                <!-- SEARCH -->
+                <div class="flex justify-center">
+
+                    <div class="w-full max-w-2xl relative">
+
+                        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+                            🔍
+                        </span>
+
+                        <input
+                            type="text"
+                            id="liveSearch"
+                            value="{{ $search }}"
+                            placeholder="{{ __('text.search_book') }}"
+                            autocomplete="off"
+                            class="w-full pl-10 pr-12 py-2.5 rounded-xl border border-gray-200
+                                bg-white shadow-sm focus:ring-2 focus:ring-blue-500 outline-none"
+                        />
+
+                        <!-- Suggestions -->
+                        <div id="suggestions"
+                            class="absolute w-full bg-white border mt-2 rounded-2xl shadow-lg hidden z-50 max-h-60 overflow-y-auto">
+                        </div>
+
+                        <!-- Loader -->
+                        <span id="loader" class="absolute right-4 top-1/2 -translate-y-1/2 hidden">
+                            <svg class="animate-spin h-5 w-5 text-blue-600" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+                            </svg>
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- LIVRES -->
+            <div id="booksContainer" class=" transition-opacity duration-200">
+                @include('books.partials.books-list')
+            </div>
+
+            <!-- PAGINATION -->
+            <div id="paginationContainer">
+                {{ $books->links() }}
+            </div>
+
+        </div>
     </div>
-
 </div>
 
 <!-- ===================== -->

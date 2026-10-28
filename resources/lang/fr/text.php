@@ -19,6 +19,7 @@ return [
     'search' => 'Rechercher',
 
     'home' => 'Accueil',
+    'explore' => 'Explorer',
     'catalogue' => 'Catalogue',
     'graduating_classes' =>'Alumni',
     'staff' => 'Personnel',
@@ -52,6 +53,9 @@ return [
     'find_document' => 'Trouver un document',
     'books_by_section' => 'Livres par section',
     'explore_category' => 'Explorer par catégorie',
+    'academic_resources' => 'Ressources académiques',
+    'electronic_books' => 'Livres électroniques',
+    'documentary_databases' => 'Bases de données documentaires',
 
     'loan_and_renewal' => 'Prêt & prolongation',
 
@@ -74,7 +78,7 @@ return [
     'modern_reading_space' =>  'Espace de lecture moderne',
     'books' =>  'Livres',
     'book' =>  'Livre',
-    'sections' =>  'Sections.',
+    'sections' =>  'Sections',
     'final_project' => 'Projet final',
 
     'see_content'=>'Table des matières',

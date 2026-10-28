@@ -18,7 +18,6 @@
                 ['type'=>'image','file'=>'teams/colleague1.jpeg'],
                 ['type'=>'image','file'=>'teams/colleague2.jpeg'],
                 ['type'=>'image','file'=>'teams/colleague3.jpeg'],
-                ['type'=>'image','file'=>'teams/colleague6.jpeg'],
                 ['type'=>'image','file'=>'teams/colleague4.jpeg'],
                 ['type'=>'image','file'=>'teams/colleague7.jpeg'],
                 ['type'=>'image','file'=>'teams/colleague5.jpeg'],
@@ -115,6 +114,7 @@
 
     ];
 @endphp
+
 
 <div
     x-data="{

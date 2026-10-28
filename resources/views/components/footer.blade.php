@@ -362,7 +362,7 @@
                         </a>
                     </div>
 
-                </div>r
+                </div>
 
                 <!-- STANDARD -->
                 <div class="flex items-start gap-3 group p-3 rounded-xl

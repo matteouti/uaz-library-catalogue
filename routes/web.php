@@ -36,6 +36,9 @@ Route::view('/books/show', 'books.show')
 Route::get('/books/by-sections', [BookController::class, 'bySection'])
     ->name('books.bySection');
 
+Route::view('/bookByCourse', 'bookByCourse.bookByCourse')
+    ->name('bookByCourse');
+
 Route::get('/books/autocomplete', [BookController::class, 'autocomplete'])
     ->name('books.autocomplete');
 
