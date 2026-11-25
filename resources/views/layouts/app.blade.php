@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+
     <title>
         @yield('title', 'Bibliothèque - Catalogue documentaire')
     </title>
@@ -44,8 +45,7 @@
 
 </head>
 
-<body class="pt-16 m-0 p-0 bg-gradient-to-br from-gray-50 via-white to-gray-100 text-gray-800 relative overflow-x-hidden">
-
+<body class="pt-16 pb-0 m-0 bg-gradient-to-br from-gray-50 via-white to-gray-100 text-gray-800 relative overflow-x-hidden">
     @include('components.navbar')
 
     <main >
@@ -118,7 +118,8 @@
 
 
 
-
+    {{-- Scripts spécifiques aux pages --}}
+    @stack('scripts')
 </body>
 </html>
 

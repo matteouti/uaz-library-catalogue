@@ -56,7 +56,7 @@ return [
     'find_document' => 'Find a document',
     'books_by_section' => 'Books by section',
     'explore_category' => 'Explore by category',
-    'academic_resources' => 'Academic resources',
+    'academic_resources' => 'E-books',
     'electronic_books' => 'Electronic books',
     'documentary_databases' => 'Documentary databases',
 

@@ -7,6 +7,8 @@ use App\Http\Controllers\BookController;
 use App\Http\Controllers\StaffController;
 use App\Http\Controllers\PromotionController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DepartementController;
+use App\Http\Controllers\BookByCourseController;
 
 /*
 |--------------------------------------------------------------------------
@@ -38,6 +40,19 @@ Route::get('/books/by-sections', [BookController::class, 'bySection'])
 
 Route::view('/bookByCourse', 'bookByCourse.bookByCourse')
     ->name('bookByCourse');
+
+Route::get('/departements/allcours', [DepartementController::class, 'allcours'])
+    ->name('departements.allcours');
+
+Route::get('/courses/{courseId}/books', [
+    BookByCourseController::class,
+    'booksByCourse'
+])->name('courses.books');
+
+Route::post('/courses/books/multiple', [
+    BookByCourseController::class,
+    'booksByCourses'
+])->name('courses.books.multiple');
 
 Route::get('/books/autocomplete', [BookController::class, 'autocomplete'])
     ->name('books.autocomplete');

@@ -9,7 +9,7 @@
          [
             'title' => 'Équipe',
             'desc'  => 'Équipe de la bibliothèque',
-            'cover' => 'teams/teamCOver.jpg',
+            'cover' => 'teams/teamCover.jpg',
 
             'items' => [
 

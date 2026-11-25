@@ -53,7 +53,7 @@ return [
     'find_document' => 'Trouver un document',
     'books_by_section' => 'Livres par section',
     'explore_category' => 'Explorer par catégorie',
-    'academic_resources' => 'Ressources académiques',
+    'academic_resources' => 'Livres électroniques',
     'electronic_books' => 'Livres électroniques',
     'documentary_databases' => 'Bases de données documentaires',
 

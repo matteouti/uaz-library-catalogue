@@ -128,7 +128,7 @@
 
 
 
-                                <!-- ESPACE RÉSERVÉ AUX PROFESSEURS -->
+                                <!-- ESPACE RÉSERVÉ AUX PROFESSEURS
                                 <button
                                     type="button"
                                     data-open-teacher-modal
@@ -156,6 +156,7 @@
                                         </span>
                                     </span>
                                 </button>
+                                 -->
 
 
                             </div>
@@ -497,6 +498,7 @@
                             </span>
                         </a>
 
+                        <!--
                         <button
                             type="button"
                             data-open-teacher-modal
@@ -523,6 +525,7 @@
                                 </span>
                             </span>
                         </button>
+                         -->
 
 
                     </div>
@@ -743,17 +746,20 @@
 <!-- MODAL : ACCÈS PROFESSEURS -->
 <div
     id="teacherAccessModal"
-    class="fixed inset-0 z-[100] hidden items-center justify-center
-           bg-slate-950/70 backdrop-blur-md p-4"
+    class="fixed inset-0 z-[100] hidden flex
+           items-center justify-center
+           bg-slate-950/70 backdrop-blur-sm p-4"
     aria-hidden="true"
 >
     <div
         id="teacherModalPanel"
-        class="relative w-full max-w-sm overflow-hidden rounded-3xl
-               border border-white/80 bg-white
-               shadow-[0_25px_80px_-20px_rgba(15,23,42,0.45)]
-               opacity-0 translate-y-4 scale-95
-               transition-all duration-300"
+        class="relative w-[calc(100%-2rem)] max-w-[320px]
+        max-h-[calc(100dvh-32px)]
+        overflow-y-auto rounded-2xl
+        border border-white/80 bg-white
+        shadow-[0_20px_60px_-15px_rgba(15,23,42,0.4)]
+        opacity-0 translate-y-4 scale-95
+        transition-all duration-300"
         role="dialog"
         aria-modal="true"
         aria-labelledby="teacherModalTitle"
@@ -784,27 +790,11 @@
             </svg>
         </button>
 
-        <div class="px-6 pb-6 pt-8 sm:px-7 sm:pb-7 sm:pt-8">
+        <div class="px-4 pb-4 pt-4">
 
-            <!-- Icône principale -->
-            <div class="relative mx-auto flex h-16 w-16
-                        items-center justify-center rounded-2xl
-                        bg-gradient-to-br from-blue-600 to-indigo-600
-                        text-white shadow-lg shadow-blue-600/25">
-                <div class="absolute inset-1 rounded-xl
-                            border border-white/20"></div>
-
-                <svg class="relative h-8 w-8"
-                     fill="none" stroke="currentColor"
-                     viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                          stroke-width="1.6"
-                          d="M12 15v2m-6 4h12a2 2 0 002-2v-9a2 2 0 00-2-2H6a2 2 0 00-2 2v9a2 2 0 002 2Zm3-11V6a3 3 0 016 0v2"/>
-                </svg>
-            </div>
 
             <!-- En-tête -->
-            <div class="mt-4 text-center">
+            <div class="mt-3 text-center">
                 <div class="inline-flex items-center gap-2 rounded-full
                             border border-blue-100 bg-blue-50
                             px-3 py-1.5">
@@ -817,15 +807,15 @@
 
                 <h2
                     id="teacherModalTitle"
-                    class="mt-3 text-xl font-extrabold
-                           tracking-tight text-slate-900 sm:text-2xl"
+                    class="mt-2.5 text-lg font-extrabold
+                        tracking-tight text-slate-900"
                 >
                     Espace professeurs
                 </h2>
 
                 <p
                     id="teacherModalDescription"
-                    class="mx-auto mt-2 max-w-xs text-sm leading-5 text-slate-500"
+                    class="mx-auto mt-1.5 max-w-xs text-xs leading-5 text-slate-500"
                 >
                     Un espace dédié aux enseignants.
                     Saisissez votre code d’accès pour continuer.
@@ -857,15 +847,7 @@
                                     left-0 flex items-center pl-4
                                     text-slate-400 transition-colors
                                     group-focus-within:text-blue-600">
-                            <svg class="h-5 w-5"
-                                 fill="none" stroke="currentColor"
-                                 viewBox="0 0 24 24" aria-hidden="true">
-                                <rect x="4" y="10" width="16" height="11"
-                                      rx="2" stroke-width="1.7"/>
-                                <path stroke-linecap="round"
-                                      stroke-width="1.7"
-                                      d="M8 10V7a4 4 0 118 0v3"/>
-                            </svg>
+
                         </div>
 
                         <input
@@ -878,8 +860,8 @@
                             spellcheck="false"
                             required
                             class="w-full rounded-2xl border border-slate-200
-                                   bg-slate-50 py-3 pl-12 pr-14
-                                   text-base font-bold uppercase
+                                   bg-slate-50 py-2.5 pl-10 pr-12
+                                    text-center text-base font-bold uppercase
                                    tracking-[0.16em] text-slate-800
                                    outline-none transition-all duration-200
                                    placeholder:font-medium
@@ -915,14 +897,7 @@
                     </div>
 
                     <p class="mt-2 text-xs text-slate-400">
-                        <svg class="mr-1 inline h-3.5 w-3.5"
-                             fill="none" stroke="currentColor"
-                             viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round"
-                                  stroke-linejoin="round"
-                                  stroke-width="1.8"
-                                  d="M12 8v4m0 4h.01M10.3 3.9 2.7 17a2 2 0 001.7 3h15.2a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0Z"/>
-                        </svg>
+
                         La saisie est automatiquement convertie en majuscules.
                     </p>
 
