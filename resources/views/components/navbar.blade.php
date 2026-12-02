@@ -445,16 +445,17 @@
 
                 <!-- Tooltip explicatif -->
                 <div class="absolute top-full right-0 mt-3 z-[100]
-                            w-72 p-4 rounded-2xl
-                            bg-white/95 backdrop-blur-xl
-                            border border-blue-100
-                            shadow-xl shadow-blue-900/10
-                            opacity-0 invisible translate-y-2
-                            group-hover:opacity-100
-                            group-hover:visible
-                            group-hover:translate-y-0
-                            transition-all duration-300
-                            pointer-events-none">
+                    w-72 p-4 rounded-2xl
+                    bg-white
+                    border border-gray-200
+                    shadow-xl shadow-gray-900/10
+
+                    opacity-0 invisible translate-y-2
+                    group-hover:opacity-100
+                    group-hover:visible
+                    group-hover:translate-y-0
+                    transition-all duration-300
+                    pointer-events-none">
 
                     <div class="flex items-start gap-3">
 
