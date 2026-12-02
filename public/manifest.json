@@ -1,6 +1,6 @@
 {
-  "name": "Library 2.0",
-  "short_name": "Biblio",
+  "name": "AUZ Library",
+  "short_name": "AUZ Library",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
