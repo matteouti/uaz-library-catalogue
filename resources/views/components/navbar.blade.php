@@ -395,22 +395,110 @@
 
 
             </div>
-             <button
-                id="installPWADesktop"
-                type="button"
-                class="hidden items-center gap-2 px-4 py-2 rounded-full
-                    bg-blue-600 text-white text-sm font-semibold
-                    hover:bg-blue-700 transition shadow-sm"
-            >
-                <svg class="w-4 h-4" fill="none" stroke="currentColor"
-                    viewBox="0 0 24 24">
-                    <path stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M12 16V4m0 12-4-4m4 4 4-4M5 20h14"/>
-                </svg>
-                Installer
-            </button>
+
+
+
+            <div class="relative inline-flex group">
+
+                <button
+                    id="installPWADesktop"
+                    type="button"
+                    class="hidden items-center gap-2 px-5 py-2.5
+                        rounded-full bg-white/50 backdrop-blur-xl
+                        border border-blue-200/70
+                        text-blue-700 text-sm font-semibold
+                        shadow-sm
+                        transition-all duration-300
+                        hover:bg-blue-50/80
+                        hover:border-blue-400
+                        hover:shadow-lg hover:shadow-blue-500/15
+                        hover:-translate-y-0.5
+                        active:scale-95">
+
+                    <svg class="w-5 h-5 transition-transform duration-300
+                                group-hover:-translate-y-0.5"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="1.8"
+                            d="M12 16V4m0 12-4-4m4 4 4-4M5 20h14"/>
+                    </svg>
+
+                    <span>Installer</span>
+
+                    <span class="inline-flex items-center justify-center
+                                    text-blue-500
+                                    transition-transform duration-700
+                                    group-hover:rotate-[360deg]
+                                    group-hover:scale-125">
+
+                            <svg class="w-4 h-4"
+                                fill="currentColor"
+                                viewBox="0 0 20 20">
+                                <path d="M10 1l2.2 6.8L19 10l-6.8 2.2L10 19l-2.2-6.8L1 10l6.8-2.2L10 1z"/>
+                            </svg>
+
+                    </span>
+                </button>
+
+                <!-- Tooltip explicatif -->
+                <div class="absolute top-full right-0 mt-3 z-[100]
+                            w-72 p-4 rounded-2xl
+                            bg-white/95 backdrop-blur-xl
+                            border border-blue-100
+                            shadow-xl shadow-blue-900/10
+                            opacity-0 invisible translate-y-2
+                            group-hover:opacity-100
+                            group-hover:visible
+                            group-hover:translate-y-0
+                            transition-all duration-300
+                            pointer-events-none">
+
+                    <div class="flex items-start gap-3">
+
+                        <div class="flex-shrink-0 w-10 h-10
+                                    flex items-center justify-center
+                                    rounded-xl bg-blue-50 text-blue-600">
+
+                            <svg class="w-5 h-5"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="1.8"
+                                    d="M12 16V4m0 12-4-4m4 4 4-4M5 20h14"/>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <p class="text-sm font-bold text-gray-800 mb-1">
+                                Installer l'application
+                            </p>
+
+                            <p class="text-xs leading-relaxed text-gray-500">
+                                Ajoutez le catalogue à votre écran d'accueil
+                                pour y accéder rapidement, comme une
+                                application classique.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="mt-3 pt-3 border-t border-gray-100">
+                        <p class="text-[11px] font-medium text-blue-600">
+                            ✨ Accès rapide • Expérience améliorée
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
 
         </div>
 
