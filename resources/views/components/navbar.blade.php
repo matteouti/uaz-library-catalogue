@@ -364,6 +364,8 @@
 
             <div class="hidden md:flex items-center ml-6">
 
+
+
                 <div class="flex bg-gray-100 rounded-full p-1">
 
                     <!-- FR -->
@@ -388,9 +390,27 @@
                         EN
                     </a>
 
+
                 </div>
 
+
             </div>
+             <button
+                id="installPWADesktop"
+                type="button"
+                class="hidden items-center gap-2 px-4 py-2 rounded-full
+                    bg-blue-600 text-white text-sm font-semibold
+                    hover:bg-blue-700 transition shadow-sm"
+            >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M12 16V4m0 12-4-4m4 4 4-4M5 20h14"/>
+                </svg>
+                Installer
+            </button>
 
         </div>
 
@@ -731,6 +751,26 @@
                 </a>
 
             </div>
+           <button
+                id="installPWAMobile"
+                type="button"
+                class="hidden w-full mt-4 flex items-center justify-center gap-3
+                    px-4 py-3 rounded-xl
+                    bg-blue-600 text-white text-sm font-bold
+                    hover:bg-blue-700 active:scale-[0.98]
+                    transition shadow-md"
+            >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M12 16V4m0 12-4-4m4 4 4-4M5 20h14"/>
+                </svg>
+
+                📲 Installer l'application
+            </button>
+
         </div>
 
         <!-- SIGNATURE -->
@@ -958,6 +998,93 @@
     </div>
 </div>
 
+<script>
+
+
+let deferredPrompt = null;
+
+const installBtnDesktop = document.getElementById('installPWADesktop');
+const installBtnMobile = document.getElementById('installPWAMobile');
+
+const mobileScreen = window.matchMedia('(max-width: 767px)');
+
+function isAppInstalled() {
+    return (
+        window.matchMedia('(display-mode: standalone)').matches ||
+        window.navigator.standalone === true
+    );
+}
+
+// Afficher le bon bouton selon la taille de l'écran
+function updateInstallButtons() {
+    if (isAppInstalled() || !deferredPrompt) {
+        installBtnDesktop?.classList.add('hidden');
+        installBtnMobile?.classList.add('hidden');
+        return;
+    }
+
+    if (mobileScreen.matches) {
+        // Mobile : bouton uniquement dans le menu déroulant
+        installBtnDesktop?.classList.add('hidden');
+        installBtnMobile?.classList.remove('hidden');
+    } else {
+        // Desktop : bouton dans la navbar
+        installBtnMobile?.classList.add('hidden');
+        installBtnDesktop?.classList.remove('hidden');
+        installBtnDesktop?.classList.add('flex');
+    }
+}
+
+// Événement d'installation disponible
+window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+
+    if (isAppInstalled()) return;
+
+    deferredPrompt = event;
+
+    updateInstallButtons();
+
+    console.log('Installation PWA disponible.');
+});
+
+// Fonction commune d'installation
+async function installPWA() {
+    if (!deferredPrompt) return;
+
+    const promptEvent = deferredPrompt;
+
+    promptEvent.prompt();
+
+    const { outcome } = await promptEvent.userChoice;
+
+    console.log('Résultat installation :', outcome);
+
+    if (outcome === 'accepted') {
+        deferredPrompt = null;
+        updateInstallButtons();
+    }
+}
+
+// Événements des boutons
+installBtnDesktop?.addEventListener('click', installPWA);
+installBtnMobile?.addEventListener('click', installPWA);
+
+// Changement de taille d'écran
+mobileScreen.addEventListener('change', updateInstallButtons);
+
+// Application installée
+window.addEventListener('appinstalled', () => {
+    deferredPrompt = null;
+    updateInstallButtons();
+
+    console.log('PWA installée avec succès.');
+});
+
+// Vérification initiale
+updateInstallButtons();
+
+</script>
 
 <style>
 /* =========================================================
